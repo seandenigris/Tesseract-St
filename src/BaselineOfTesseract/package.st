@@ -1,1 +1,1 @@
-Package { #name : #BaselineOfTesseract }
+Package { #name : 'BaselineOfTesseract' }

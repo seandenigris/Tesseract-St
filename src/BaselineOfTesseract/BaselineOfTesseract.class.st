@@ -1,15 +1,16 @@
 Class {
-	#name : #BaselineOfTesseract,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfTesseract
+	#name : 'BaselineOfTesseract',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfTesseract',
+	#package : 'BaselineOfTesseract'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfTesseract class >> exampleSupportFolder [
 	^ FileLocator localDirectory / 'iceberg' / 'seandenigris' / 'Tesseract-St'/ 'example support'
 ]
 
-{ #category : #baseline }
+{ #category : 'baseline' }
 BaselineOfTesseract >> baseline: spec [
 	<baseline>
 	spec for: #common do: [
@@ -41,16 +42,14 @@ BaselineOfTesseract >> baseline: spec [
 			package: #'Tesseract-Bloc' with: [ spec requires: #(Tesseract) ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfTesseract >> customProjectAttributes [
 	^ self isGTImage
 			ifFalse: [ #(notGToolkit) ]
 			ifTrue: [ #(GToolkit) ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BaselineOfTesseract >> isGTImage [
-	
-	^ RPackageOrganizer default packageNames anySatisfy: [ :pn | pn beginsWith: 'Lepiter-' ].
-	"Implementation note: used to check for GToolkit prefix, but P7 has a GToolkit-Examples package. Lepiter, OTOH, could only be loaded in a GT image"
+	^ Smalltalk globals hasClassNamed: #GtWorld
 ]
